@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XUTV — Stellar Broadcast Network Token</title>
+  <meta name="description" content="XUTV is a television broadcast network digital asset on the Stellar blockchain. Hosted permanently on Cloudflare Pages with full self-custodial buyer ownership." />
+  <meta property="og:title" content="XUTV — Stellar Broadcast Network Token" />
+  <meta property="og:description" content="Trade XUTV on StellarTerm. Fast, low-cost digital asset powered by the Stellar blockchain." />
+  <meta property="og:image" content="https://xlmhqjxutv.pages.dev/assets/xutv-logo.png" />
+  <meta property="og:url" content="https://xlmhqjxutv.pages.dev/" />
+  <meta name="theme-color" content="#050b16" />
+  <link rel="icon" type="image/png" href="./assets/xutv-logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Multimedia Realistic Space Satellite Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-vignette"></div>
+    <canvas id="signalCanvas"></canvas>
+    <div class="dish-pulse-anchor">
+      <span class="dish-wave d1"></span>
+      <span class="dish-wave d2"></span>
+      <span class="dish-wave d3"></span>
+    </div>
+  </div>
+
+  <!-- Dynamic Cursor / Hover Radio-Wave Layer -->
+  <div id="waveLayer" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand rw-hover" data-wave-color="cyan">
+        <img src="./assets/xutv-logo.png" alt="XUTV circular logo" class="nav-logo" />
+        <span class="brand-text">
+          <strong>XUTV</strong>
+          <small>STELLAR ASSET</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="rw-hover">Stellar</a>
+        <a href="#details" class="rw-hover">Token Specs</a>
+        <a href="#ownership" class="rw-hover">Ownership</a>
+        <a href="#manifest" class="rw-hover">stellar.toml</a>
+      </nav>
+
+      <a href="https://stellarterm.com/" target="_blank" rel="noopener noreferrer" class="btn btn-nav rw-hover">
+        <span>Trade XUTV</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 17L17 7M17 7H8M17 7V16" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal-zoom">
+          <div class="status-pill rw-hover">
+            <span class="live-dot"></span>
+            <span>ORBITAL LINK ACTIVE &bull; STELLAR PUBLIC NETWORK</span>
+          </div>
+
+          <h1 class="hero-title">
+            Next-Generation <span class="accent">Broadcast Value</span> on Stellar
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>XUTV</strong> connects television network branding with fast, borderless digital asset settlement on the Stellar blockchain. Hosted permanently on Cloudflare Pages with verifiable on-chain transparency.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://stellarterm.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary rw-hover">
+              <span>Trade XUTV on StellarTerm</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <button type="button" class="btn btn-ghost rw-hover" id="openManifestModal">
+              <span>Inspect stellar.toml</span>
+            </button>
+          </div>
+
+          <div class="key-bar rw-hover" id="copyKeyCard" role="button" tabindex="0" title="Click to copy issuer public key">
+            <div class="key-meta">
+              <span class="key-label">ISSUER PUBLIC KEY</span>
+              <code class="key-value" id="issuerKey">GCHTV2JJ2I4VSHJWVBPXGMQ76JUGHBOCF3BAKBLZN5FV5AM62HQJXUTV</code>
+            </div>
+            <span class="copy-badge" id="copyFeedback">Copy</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-zoom delay-1">
+          <div class="logo-orb rw-hover" id="zoomLogoTrigger" role="button" tabindex="0" aria-label="Zoom in on XUTV logo">
+            <div class="orb-ring ring-outer"></div>
+            <div class="orb-ring ring-mid"></div>
+            <img src="./assets/xutv-logo.png" alt="XUTV Token Emblem" class="hero-logo" />
+            <span class="zoom-hint">Click to Zoom</span>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-item rw-hover">
+              <span class="t-label">Ticker</span>
+              <span class="t-val">XUTV</span>
+            </div>
+            <div class="telemetry-item rw-hover">
+              <span class="t-label">Network</span>
+              <span class="t-val">Stellar</span>
+            </div>
+            <div class="telemetry-item rw-hover">
+              <span class="t-label">Hosting</span>
+              <span class="t-val">Cloudflare</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stellar Blockchain Description Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal-zoom">
+          <span class="eyebrow">NETWORK ARCHITECTURE</span>
+          <h2>Powered by the Stellar Blockchain</h2>
+          <p>
+            Stellar is an open-source, decentralized blockchain engineered to move digital value quickly, reliably, and at minimal cost. Its consensus protocol confirms transactions in seconds without energy-intensive mining, and its native decentralized exchange (SDEX) lets users issue, hold, and trade assets such as <strong>XUTV</strong> directly from their own wallets.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass-card rw-hover reveal-zoom">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <h3>Near-Instant Settlement</h3>
+            <p>Transactions finalize across the global Stellar ledger in approximately 3–5 seconds, ideal for high-speed media and network asset transfers.</p>
+          </article>
+
+          <article class="glass-card rw-hover reveal-zoom delay-1">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 12h4l3-7 4 14 3-7h2" />
+              </svg>
+            </div>
+            <h3>Ultra-Low Network Fees</h3>
+            <p>Designed for everyday accessibility, Stellar fees are fractions of a cent, ensuring transfers and trades stay cost-efficient at any scale.</p>
+          </article>
+
+          <article class="glass-card rw-hover reveal-zoom delay-2">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Built-In Asset Verification</h3>
+            <p>The SEP-1 <code>stellar.toml</code> manifest links the XUTV ticker and issuer key to its verified logo, domain, and metadata across wallets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Token Specs & Deployment Details -->
+    <section id="details" class="section">
+      <div class="container">
+        <div class="spec-layout reveal-zoom">
+          <div class="spec-panel glass-card rw-hover">
+            <span class="eyebrow">ASSET SPECIFICATIONS</span>
+            <h2>XUTV Technical Profile</h2>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Token Identifier</dt>
+                <dd>XUTV</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Issuer Public Key</dt>
+                <dd class="mono-wrap">GCHTV2JJ2I4VSHJWVBPXGMQ76JUGHBOCF3BAKBLZN5FV5AM62HQJXUTV</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Blockchain Network</dt>
+                <dd>Stellar Public Global Network</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Home Domain</dt>
+                <dd><a href="https://xlmhqjxutv.pages.dev/" target="_blank" rel="noopener noreferrer">xlmhqjxutv.pages.dev</a></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Logo Specification</dt>
+                <dd>Circular PNG &bull; 1:1 (256&times;256) &bull; Transparent</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Trading Platform</dt>
+                <dd><a href="https://stellarterm.com/" target="_blank" rel="noopener noreferrer">StellarTerm DEX</a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="ownership-panel glass-card rw-hover" id="ownership">
+            <span class="eyebrow">HOSTING &amp; CUSTODY</span>
+            <h2>Permanent Hosting &amp; Full Buyer Ownership</h2>
+            <p>
+              Both the <strong>XUTV</strong> website and its SEP-1 <code>stellar.toml</code> manifest are configured for permanent edge deployment on <strong>Cloudflare Pages</strong> at <code>https://xlmhqjxutv.pages.dev/</code>.
+            </p>
+            <p>
+              Once acquired, every buyer holds <strong>full, definitive ownership</strong> of their XUTV tokens directly inside their personal Stellar wallet — no centralized intermediary controls your balance or private keys.
+            </p>
+            <div class="ownership-badges">
+              <span class="chip rw-hover">Cloudflare Pages Ready</span>
+              <span class="chip rw-hover">CORS Enabled (SEP-1)</span>
+              <span class="chip rw-hover">Self-Custodial Ownership</span>
+            </div>
+            <div class="panel-cta">
+              <a href="https://stellarterm.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary rw-hover">
+                <span>Open StellarTerm</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- stellar.toml Manifest Section -->
+    <section id="manifest" class="section">
+      <div class="container">
+        <div class="manifest-card glass-card reveal-zoom rw-hover">
+          <div class="manifest-head">
+            <div>
+              <span class="eyebrow">SEP-1 TOKEN ID CARD</span>
+              <h2>stellar.toml Manifest</h2>
+            </div>
+            <div class="manifest-actions">
+              <a href="./.well-known/stellar.toml" target="_blank" rel="noopener noreferrer" class="btn btn-ghost rw-hover">Open File</a>
+              <button type="button" class="btn btn-ghost rw-hover" id="copyTomlBtn">Copy TOML</button>
+            </div>
+          </div>
+          <pre class="toml-preview" id="tomlContent">VERSION = "2.2.0"
+
+NETWORK_PASSPHRASE = "Public Global Stellar Network ; September 2015"
+
+ACCOUNTS = [
+  "GCHTV2JJ2I4VSHJWVBPXGMQ76JUGHBOCF3BAKBLZN5FV5AM62HQJXUTV"
+]
+
+[DOCUMENTATION]
+ORG_NAME = "XUTV Broadcast Network"
+ORG_DBA = "XUTV"
+ORG_URL = "https://xlmhqjxutv.pages.dev/"
+ORG_LOGO = "https://xlmhqjxutv.pages.dev/assets/xutv-logo.png"
+
+[[CURRENCIES]]
+code = "XUTV"
+issuer = "GCHTV2JJ2I4VSHJWVBPXGMQ76JUGHBOCF3BAKBLZN5FV5AM62HQJXUTV"
+status = "live"
+display_decimals = 7
+name = "XUTV"
+image = "https://xlmhqjxutv.pages.dev/assets/xutv-logo.png"
+is_asset_anchored = false</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/xutv-logo.png" alt="XUTV" width="28" height="28" />
+        <span><strong>XUTV</strong> &bull; Stellar Broadcast Network Token</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://stellarterm.com/" target="_blank" rel="noopener noreferrer" class="rw-hover">StellarTerm</a>
+        <a href="./.well-known/stellar.toml" target="_blank" rel="noopener noreferrer" class="rw-hover">stellar.toml</a>
+        <a href="https://stellar.expert/explorer/public/account/GCHTV2JJ2I4VSHJWVBPXGMQ76JUGHBOCF3BAKBLZN5FV5AM62HQJXUTV" target="_blank" rel="noopener noreferrer" class="rw-hover">Stellar Expert</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Zoom-In / Zoom-Out Modal -->
+  <div class="zoom-modal" id="zoomModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close rw-hover" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
