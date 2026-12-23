@@ -27,7 +27,4 @@ name = "XUTV"
 desc = "XUTV is a television network–themed digital asset on the Stellar public network, enabling fast, low-cost peer-to-peer transfers and trading via Stellar decentralized exchanges such as StellarTerm. Buyers hold full, definitive ownership of acquired tokens in their Stellar wallets."
 conditions = "Holders retain full, definitive self-custodial ownership of tokens stored in their personal Stellar wallets. Token issuance, supply, and transfers are governed directly by the Stellar ledger."
 image = "https://xlmhqjxutv.pages.dev/assets/xutv-logo.png"
-is_asset_anchored = false
-fixed_number = 0
-max_number = 0
 anchor_asset_type = "other"
