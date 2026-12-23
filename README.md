@@ -5,7 +5,7 @@ Ready-to-deploy static website and Stellar SEP-1 asset manifest for **XUTV**.
 - **Target URL**: `https://xlmhqjxutv.pages.dev/`
 - **Token Name / Code**: `XUTV`
 - **Issuer Public Key**: `GCHTV2JJ2I4VSHJWVBPXGMQ76JUGHBOCF3BAKBLZN5FV5AM62HQJXUTV`
-- **Trading Link**: `https://stellarterm.com/`
+- **Trading Link**: `https://stellarterm.com/exchange/XUTV-GCHTV2JJ2I4VSHJWVBPXGMQ76JUGHBOCF3BAKBLZN5FV5AM62HQJXUTV/USDC-circle.com`
 - **Official Logo**: `https://xlmhqjxutv.pages.dev/assets/xutv-logo.png` (256×256 circular RGBA PNG)
 - **Official Manifest**: `https://xlmhqjxutv.pages.dev/.well-known/stellar.toml`
 
